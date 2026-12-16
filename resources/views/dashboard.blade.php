@@ -1,17 +1,20 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 dark:text-gray-200 leading-tight">
-            {{ __('Dashboard') }}
-        </h2>
+        <div class="flex items-center justify-between">
+            <h2 class="font-semibold text-xl text-ink leading-tight">
+                {{ __('Dashboard') }}
+            </h2>
+            <span
+                class="inline-flex items-center gap-2 text-xs font-medium text-accent bg-accent/10 border border-accent/25 px-2.5 py-1 rounded-full">
+                <span class="h-1.5 w-1.5 rounded-full bg-accent"></span>
+                DriftLens
+            </span>
+        </div>
     </x-slot>
 
-    <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg">
-                <div class="p-6 text-gray-900 dark:text-gray-100">
-                    {{ __("You're logged in!") }}
-                </div>
-            </div>
+    <div class="bg-base2 border border-borderline overflow-hidden shadow-lg shadow-black/30 rounded-xl">
+        <div class="p-6 text-ink">
+            {{ __("You're logged in!") }}
         </div>
     </div>
 </x-app-layout>

@@ -1,3 +1,57 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+@plugin "@tailwindcss/forms";
+
+@theme {
+    --color-base1: #0a1416;
+    --color-base2: #12222a;
+    --color-accent: #8b7cff;
+    --color-borderline: #1e343e;
+    --color-ink: #e6f1f5;
+    --color-ink-muted: #8fa6b2;
+}
+
+@layer base {
+    :root {
+        --dl-base1: #0a1416;
+        --dl-base2: #12222a;
+        --dl-accent: #8b7cff;
+        --dl-border: #1e343e;
+        --dl-ink: #e6f1f5;
+        --dl-ink-muted: #8fa6b2;
+    }
+
+    html {
+        color-scheme: dark;
+    }
+
+    body {
+        @apply bg-base1 text-ink antialiased selection:bg-accent/30 selection:text-white;
+        background-image: radial-gradient(
+            circle at 50% 0%,
+            rgba(139, 124, 255, 0.07),
+            transparent 42%
+        );
+    }
+}
+
+@layer components {
+    .dl-panel {
+        @apply bg-base2 border border-borderline rounded-xl shadow-lg shadow-black/40;
+    }
+
+    .dl-btn-accent {
+        @apply inline-flex items-center justify-center rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#9B8EFF] focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-base1 disabled:opacity-50;
+    }
+
+    .dl-btn-ghost {
+        @apply inline-flex items-center justify-center rounded-lg border border-borderline bg-base1/70 px-3.5 py-2 text-sm font-medium text-ink-muted transition hover:border-accent/50 hover:text-ink focus:outline-none focus:ring-2 focus:ring-accent/50;
+    }
+
+    .dl-input {
+        @apply w-full rounded-lg border border-borderline bg-base1 px-3 py-2 text-sm text-ink placeholder-ink-muted/70 transition focus:border-accent focus:ring-1 focus:ring-accent focus:outline-none;
+    }
+
+    .dl-label {
+        @apply block text-sm font-medium text-ink-muted mb-1;
+    }
+}

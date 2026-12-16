@@ -1,29 +1,32 @@
-@extends('layouts.app')
-
-@section('title', 'Edit Resource #' . $resource->id)
-
-@section('content')
-    <main class="mx-auto max-w-2xl px-4 py-8 sm:px-6 lg:px-8">
-        <div class="mb-4">
-            <a href="{{ route('resources.index') }}"
-                class="inline-flex items-center gap-1.5 text-xs font-medium text-abyss-muted transition hover:text-abyss-accent">
-                ← Back to Resources
-            </a>
+<x-app-layout>
+    <x-slot name="header">
+        <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+                <a href="{{ route('resources.index') }}"
+                    class="inline-flex items-center gap-1.5 text-xs font-medium text-ink-muted transition hover:text-accent">
+                    ← Back to Resources
+                </a>
+                <h1 class="mt-1.5 text-2xl font-semibold tracking-tight text-ink">
+                    {{ __('Edit Resource') }}
+                </h1>
+            </div>
+            <span
+                class="self-start rounded-md border border-borderline bg-base1 px-2.5 py-1 font-mono text-xs text-ink-muted sm:self-auto">
+                ID: #{{ $resource->id }}
+            </span>
         </div>
+    </x-slot>
 
-        <div class="rounded-xl border border-abyss-border bg-abyss-surface p-6 sm:p-8">
-            <div class="flex flex-wrap items-center justify-between gap-2">
+    <div class="mx-auto max-w-2xl">
+        <div class="rounded-xl border border-borderline bg-base2 p-6 shadow-lg shadow-black/30 sm:p-8">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-borderline pb-4">
                 <div>
-                    <h1 class="text-xl font-semibold text-abyss-text">Edit Resource</h1>
-                    <p class="mt-1 text-sm text-abyss-muted">
-                        Updating <span class="font-medium text-abyss-text">{{ $resource->name }}</span>
-                        (#{{ $resource->id }}).
+                    <h2 class="text-base font-semibold text-ink">Resource Configuration</h2>
+                    <p class="mt-0.5 text-sm text-ink-muted">
+                        Updating <span class="font-medium text-ink">{{ $resource->name }}</span>
+                        <span class="font-mono text-xs text-ink-muted">(#{{ $resource->id }})</span>.
                     </p>
                 </div>
-                <span
-                    class="rounded-md border border-abyss-border bg-abyss-elevated px-2.5 py-1 font-mono text-xs text-abyss-muted">
-                    ID: {{ $resource->id }}
-                </span>
             </div>
 
             @if ($errors->any())
@@ -41,28 +44,24 @@
                 @method('PUT')
 
                 <div>
-                    <label for="name" class="block text-sm font-medium text-abyss-text">Name</label>
-                    <input id="name" type="text" name="name" value="{{ old('name', $resource->name) }}"
-                        class="mt-1.5 block w-full rounded-lg border border-abyss-border bg-abyss-elevated px-3.5 py-2.5 text-sm text-abyss-text placeholder:text-abyss-muted focus:border-abyss-accent focus:outline-none">
-                    @error('name')
-                        <p class="mt-1.5 text-xs text-rose-300">{{ $message }}</p>
-                    @enderror
+                    <x-input-label for="name" :value="__('Name')" />
+                    <x-text-input id="name" type="text" name="name" :value="old('name', $resource->name)"
+                        class="mt-1.5 block w-full" />
+                    <x-input-error :messages="$errors->get('name')" class="mt-1.5" />
                 </div>
 
                 <div>
-                    <label for="description" class="block text-sm font-medium text-abyss-text">Description</label>
+                    <x-input-label for="description" :value="__('Description')" />
                     <textarea id="description" name="description" rows="4"
-                        class="mt-1.5 block w-full rounded-lg border border-abyss-border bg-abyss-elevated px-3.5 py-2.5 text-sm text-abyss-text placeholder:text-abyss-muted focus:border-abyss-accent focus:outline-none">{{ old('description', $resource->description) }}</textarea>
-                    @error('description')
-                        <p class="mt-1.5 text-xs text-rose-300">{{ $message }}</p>
-                    @enderror
+                        class="mt-1.5 block w-full rounded-lg border border-borderline bg-base1 px-3.5 py-2.5 text-sm text-ink placeholder-ink-muted/70 shadow-sm transition focus:border-accent focus:ring-1 focus:ring-accent focus:outline-none">{{ old('description', $resource->description) }}</textarea>
+                    <x-input-error :messages="$errors->get('description')" class="mt-1.5" />
                 </div>
 
                 <div class="grid grid-cols-1 gap-5 sm:grid-cols-3">
                     <div>
-                        <label for="provider" class="block text-sm font-medium text-abyss-text">Provider</label>
+                        <x-input-label for="provider" :value="__('Provider')" />
                         <select id="provider" name="provider"
-                            class="mt-1.5 block w-full rounded-lg border border-abyss-border bg-abyss-elevated px-3.5 py-2.5 text-sm text-abyss-text focus:border-abyss-accent focus:outline-none">
+                            class="mt-1.5 block w-full rounded-lg border border-borderline bg-base1 px-3.5 py-2.5 text-sm text-ink shadow-sm transition focus:border-accent focus:ring-1 focus:ring-accent focus:outline-none">
                             @php
                                 $selectedProvider = old('provider', $resource->provider);
                             @endphp
@@ -72,67 +71,52 @@
                             <option value="oracle" @selected($selectedProvider === 'oracle')>Oracle</option>
                             <option value="ibm" @selected($selectedProvider === 'ibm')>IBM</option>
                         </select>
-                        @error('provider')
-                            <p class="mt-1.5 text-xs text-rose-300">{{ $message }}</p>
-                        @enderror
+                        <x-input-error :messages="$errors->get('provider')" class="mt-1.5" />
                     </div>
 
                     <div>
-                        <label for="region" class="block text-sm font-medium text-abyss-text">Region</label>
-                        <input id="region" type="text" name="region" value="{{ old('region', $resource->region) }}"
-                            class="mt-1.5 block w-full rounded-lg border border-abyss-border bg-abyss-elevated px-3.5 py-2.5 text-sm text-abyss-text placeholder:text-abyss-muted focus:border-abyss-accent focus:outline-none">
-                        @error('region')
-                            <p class="mt-1.5 text-xs text-rose-300">{{ $message }}</p>
-                        @enderror
+                        <x-input-label for="region" :value="__('Region')" />
+                        <x-text-input id="region" type="text" name="region" :value="old('region', $resource->region)"
+                            class="mt-1.5 block w-full" />
+                        <x-input-error :messages="$errors->get('region')" class="mt-1.5" />
                     </div>
 
                     <div>
-                        <label for="os" class="block text-sm font-medium text-abyss-text">Operating System</label>
-                        <input id="os" type="text" name="os" value="{{ old('os', $resource->os) }}"
-                            class="mt-1.5 block w-full rounded-lg border border-abyss-border bg-abyss-elevated px-3.5 py-2.5 text-sm text-abyss-text placeholder:text-abyss-muted focus:border-abyss-accent focus:outline-none">
-                        @error('os')
-                            <p class="mt-1.5 text-xs text-rose-300">{{ $message }}</p>
-                        @enderror
+                        <x-input-label for="os" :value="__('Operating System')" />
+                        <x-text-input id="os" type="text" name="os" :value="old('os', $resource->os)"
+                            class="mt-1.5 block w-full" />
+                        <x-input-error :messages="$errors->get('os')" class="mt-1.5" />
                     </div>
                 </div>
 
                 <div class="grid grid-cols-1 gap-5 sm:grid-cols-3">
                     <div>
-                        <label for="cpu_cores" class="block text-sm font-medium text-abyss-text">CPU Cores</label>
-                        <input id="cpu_cores" type="number" name="cpu_cores"
-                            value="{{ old('cpu_cores', $resource->cpu_cores) }}"
-                            class="mt-1.5 block w-full rounded-lg border border-abyss-border bg-abyss-elevated px-3.5 py-2.5 text-sm text-abyss-text placeholder:text-abyss-muted focus:border-abyss-accent focus:outline-none">
-                        @error('cpu_cores')
-                            <p class="mt-1.5 text-xs text-rose-300">{{ $message }}</p>
-                        @enderror
+                        <x-input-label for="cpu_cores" :value="__('CPU Cores')" />
+                        <x-text-input id="cpu_cores" type="number" name="cpu_cores" :value="old('cpu_cores', $resource->cpu_cores)"
+                            class="mt-1.5 block w-full" />
+                        <x-input-error :messages="$errors->get('cpu_cores')" class="mt-1.5" />
                     </div>
 
                     <div>
-                        <label for="memory_mb" class="block text-sm font-medium text-abyss-text">Memory (MB)</label>
-                        <input id="memory_mb" type="number" name="memory_mb"
-                            value="{{ old('memory_mb', $resource->memory_mb) }}"
-                            class="mt-1.5 block w-full rounded-lg border border-abyss-border bg-abyss-elevated px-3.5 py-2.5 text-sm text-abyss-text placeholder:text-abyss-muted focus:border-abyss-accent focus:outline-none">
-                        @error('memory_mb')
-                            <p class="mt-1.5 text-xs text-rose-300">{{ $message }}</p>
-                        @enderror
+                        <x-input-label for="memory_mb" :value="__('Memory (MB)')" />
+                        <x-text-input id="memory_mb" type="number" name="memory_mb" :value="old('memory_mb', $resource->memory_mb)"
+                            class="mt-1.5 block w-full" />
+                        <x-input-error :messages="$errors->get('memory_mb')" class="mt-1.5" />
                     </div>
 
                     <div>
-                        <label for="storage_gb" class="block text-sm font-medium text-abyss-text">Storage (GB)</label>
-                        <input id="storage_gb" type="number" name="storage_gb"
-                            value="{{ old('storage_gb', $resource->storage_gb) }}"
-                            class="mt-1.5 block w-full rounded-lg border border-abyss-border bg-abyss-elevated px-3.5 py-2.5 text-sm text-abyss-text placeholder:text-abyss-muted focus:border-abyss-accent focus:outline-none">
-                        @error('storage_gb')
-                            <p class="mt-1.5 text-xs text-rose-300">{{ $message }}</p>
-                        @enderror
+                        <x-input-label for="storage_gb" :value="__('Storage (GB)')" />
+                        <x-text-input id="storage_gb" type="number" name="storage_gb" :value="old('storage_gb', $resource->storage_gb)"
+                            class="mt-1.5 block w-full" />
+                        <x-input-error :messages="$errors->get('storage_gb')" class="mt-1.5" />
                     </div>
                 </div>
 
                 <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
                     <div>
-                        <label for="type" class="block text-sm font-medium text-abyss-text">Type</label>
+                        <x-input-label for="type" :value="__('Type')" />
                         <select id="type" name="type"
-                            class="mt-1.5 block w-full rounded-lg border border-abyss-border bg-abyss-elevated px-3.5 py-2.5 text-sm text-abyss-text focus:border-abyss-accent focus:outline-none">
+                            class="mt-1.5 block w-full rounded-lg border border-borderline bg-base1 px-3.5 py-2.5 text-sm text-ink shadow-sm transition focus:border-accent focus:ring-1 focus:ring-accent focus:outline-none">
                             @php
                                 $selectedType = old('type', $resource->type);
                             @endphp
@@ -142,15 +126,13 @@
                             <option value="database" @selected($selectedType === 'database')>Database</option>
                             <option value="storage" @selected($selectedType === 'storage')>Storage</option>
                         </select>
-                        @error('type')
-                            <p class="mt-1.5 text-xs text-rose-300">{{ $message }}</p>
-                        @enderror
+                        <x-input-error :messages="$errors->get('type')" class="mt-1.5" />
                     </div>
 
                     <div>
-                        <label for="status" class="block text-sm font-medium text-abyss-text">Status</label>
+                        <x-input-label for="status" :value="__('Status')" />
                         <select id="status" name="status"
-                            class="mt-1.5 block w-full rounded-lg border border-abyss-border bg-abyss-elevated px-3.5 py-2.5 text-sm text-abyss-text focus:border-abyss-accent focus:outline-none">
+                            class="mt-1.5 block w-full rounded-lg border border-borderline bg-base1 px-3.5 py-2.5 text-sm text-ink shadow-sm transition focus:border-accent focus:ring-1 focus:ring-accent focus:outline-none">
                             @php
                                 $selectedStatus = old('status', $resource->status);
                             @endphp
@@ -158,23 +140,21 @@
                             <option value="stopped" @selected($selectedStatus === 'stopped')>Stopped</option>
                             <option value="terminated" @selected($selectedStatus === 'terminated')>Terminated</option>
                         </select>
-                        @error('status')
-                            <p class="mt-1.5 text-xs text-rose-300">{{ $message }}</p>
-                        @enderror
+                        <x-input-error :messages="$errors->get('status')" class="mt-1.5" />
                     </div>
                 </div>
 
-                <div class="flex items-center justify-end gap-3 pt-2">
+                <div class="flex items-center justify-end gap-3 border-t border-borderline pt-5">
                     <a href="{{ route('resources.index') }}"
-                        class="rounded-lg border border-abyss-border bg-abyss-elevated px-4 py-2.5 text-sm font-medium text-abyss-text transition hover:border-abyss-accent">
-                        Cancel
+                        class="inline-flex items-center justify-center rounded-lg border border-borderline bg-base1 px-4 py-2 text-xs font-semibold uppercase tracking-widest text-ink-muted transition hover:border-accent/50 hover:text-ink focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-base2">
+                        {{ __('Cancel') }}
                     </a>
-                    <button type="submit"
-                        class="rounded-lg bg-abyss-accent px-5 py-2.5 text-sm font-semibold text-abyss-canvas transition hover:opacity-90">
-                        Update Resource
-                    </button>
+
+                    <x-primary-button>
+                        {{ __('Update Resource') }}
+                    </x-primary-button>
                 </div>
             </form>
         </div>
-    </main>
-@endsection
+    </div>
+</x-app-layout>
