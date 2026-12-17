@@ -2,86 +2,91 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\ResourceRequest;
 use App\Models\Resource;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Validation\Rule;
 
 class ResourceController extends Controller
 {
-    public function index(): View
+    public function index(Request $request): View
     {
-        $resources = Resource::all();
+        $query = $request->user()->resources();
 
-        return view('resource', ['resources' => $resources]);
-    }
+        $stats = [
+            'total' => (clone $query)->count(),
+            'running' => (clone $query)->where('status', 'running')->count(),
+            'vcpus' => (clone $query)->sum('cpu_cores'),
+            'storage' => (clone $query)->sum('storage_gb'),
+        ];
 
-    public function fetch_id(string $id): View
-    {
-        $resource = Resource::findOrFail($id);
+        $resources = $query
+            ->when($request->filled('search'), fn ($q) => $q->where('name', 'like', '%'.$request->string('search').'%'))
+            ->when($request->filled('provider'), fn ($q) => $q->where('provider', $request->string('provider')))
+            ->when($request->filled('type'), fn ($q) => $q->where('type', $request->string('type')))
+            ->when($request->filled('status'), fn ($q) => $q->where('status', $request->string('status')))
+            ->latest()
+            ->paginate(15)
+            ->withQueryString();
 
-        return view('resource_details', compact('resource'));
+        return view('resources.index', [
+            'resources' => $resources,
+            'stats' => $stats,
+            'hasFilters' => $request->hasAny(['search', 'provider', 'type', 'status']),
+        ]);
     }
 
     public function create(): View
     {
-        return view('create_form');
+        return view('resources.create');
     }
 
-    public function store(Request $request): RedirectResponse
+    public function store(ResourceRequest $request): RedirectResponse
     {
+        $request->user()->resources()->create($request->validated());
 
-        $validated = $request->validate([
-            'name' => ['required', 'string'],
-            'description' => ['nullable', 'string'],
-            'provider' => ['required', 'string', Rule::in(['aws', 'gcp', 'azure', 'oracle', 'ibm'])],
-            'region' => ['required', 'string'],
-            'os' => ['required', 'string'],
-            'cpu_cores' => ['required', 'integer', 'min:1', 'max:128'],
-            'memory_mb' => ['required', 'integer', 'min:1', 'max:1,048,576'],
-            'storage_gb' => ['required', 'integer', 'min:1', 'max:65,536'],
-            'type' => ['required', 'string', Rule::in(['vm', 'database', 'storage'])],
-            'status' => ['required', 'string', Rule::in(['running', 'stopped', 'terminated'])],
-        ]);
-
-        Resource::create($validated);
-
-        return redirect()->route('resources.index')->with('success', 'Resource created successfully.');
+        return redirect()->route('resources.index')
+            ->with('success', 'Resource created successfully.');
     }
 
-    public function edit(string $id): View
+    public function show(Request $request, Resource $resource): View
     {
-        $resource = Resource::findOrFail($id);
+        $this->authorizeOwner($request, $resource);
 
-        return view('edit_form', compact('resource'));
+        return view('resources.show', compact('resource'));
     }
 
-    public function update(Request $request, Resource $resource): RedirectResponse
+    public function edit(Request $request, Resource $resource): View
     {
-        $validated = $request->validate([
-            'name' => ['required', 'string'],
-            'description' => ['nullable', 'string'],
-            'provider' => ['required', 'string', Rule::in(['aws', 'gcp', 'azure', 'oracle', 'ibm'])],
-            'region' => ['required', 'string'],
-            'os' => ['required', 'string'],
-            'cpu_cores' => ['required', 'integer', 'min:1'],
-            'memory_mb' => ['required', 'integer', 'min:1'],
-            'storage_gb' => ['required', 'integer', 'min:1'],
-            'type' => ['required', 'string', Rule::in(['vm', 'database', 'storage'])],
-            'status' => ['required', 'string', Rule::in(['running', 'stopped', 'terminated'])],
+        $this->authorizeOwner($request, $resource);
 
-        ]);
-
-        $resource->update($validated);
-
-        return redirect()->route('resources.index')->with('success', 'Resource updated successfully.');
+        return view('resources.edit', compact('resource'));
     }
 
-    public function destroy(string $id): RedirectResponse
+    public function update(ResourceRequest $request, Resource $resource): RedirectResponse
     {
-        Resource::destroy($id);
+        $this->authorizeOwner($request, $resource);
 
-        return redirect()->route('resources.index')->with('success', 'Resource deleted successfully');
+        $resource->update($request->validated());
+
+        return redirect()->route('resources.index')
+            ->with('success', 'Resource updated successfully.');
+    }
+
+    public function destroy(Request $request, Resource $resource): RedirectResponse
+    {
+        $this->authorizeOwner($request, $resource);
+
+        $resource->delete();
+
+        return redirect()->route('resources.index')
+            ->with('success', 'Resource deleted successfully.');
+    }
+
+    // Returns 404 rather than 403 so other users can't tell that a resource ID exists.
+    private function authorizeOwner(Request $request, Resource $resource): void
+    {
+        abort_unless($resource->user_id === $request->user()->id, 404);
     }
 }

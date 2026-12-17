@@ -18,15 +18,13 @@ Route::get('/dashboard', function () {
 })->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
-    Route::get('/resources', [ResourceController::class, 'index'])->name('resources.index');
-
-    Route::get('/resources/create', [ResourceController::class, 'create'])->name('resources.create');
-    Route::post('/resources', [ResourceController::class, 'store'])->name('resources.store');
-
-    Route::get('/resources/{id}', [ResourceController::class, 'fetch_id'])->name('resources.show');
-    Route::get('/resources/{id}/edit', [ResourceController::class, 'edit'])->name('resources.edit');
-    Route::put('/resources/{resource}', [ResourceController::class, 'update'])->name('resources.update');
-    Route::delete('/resources/{id}', [ResourceController::class, 'destroy'])->name('resources.destroy');
+    Route::get('resources', [ResourceController::class, 'index'])->name('resources.index');
+    Route::get('resources/create', [ResourceController::class, 'create'])->name('resources.create');
+    Route::post('resources', [ResourceController::class, 'store'])->name('resources.store');
+    Route::get('resources/{resource}', [ResourceController::class, 'show'])->name('resources.show');
+    Route::get('resources/{resource}/edit', [ResourceController::class, 'edit'])->name('resources.edit');
+    Route::put('resources/{resource}', [ResourceController::class, 'update'])->name('resources.update');
+    Route::delete('resources/{resource}', [ResourceController::class, 'destroy'])->name('resources.destroy');
 
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');

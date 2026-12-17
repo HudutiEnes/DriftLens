@@ -1,55 +1,53 @@
-<section class="space-y-6">
+<section>
     <header>
-        <h2 class="text-lg font-medium text-gray-900 dark:text-gray-100">
-            {{ __('Delete Account') }}
-        </h2>
-
-        <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">
-            {{ __('Once your account is deleted, all of its resources and data will be permanently deleted. Before deleting your account, please download any data or information that you wish to retain.') }}
+        <h2 class="text-base font-semibold text-danger">{{ __('Delete account') }}</h2>
+        <p class="mt-1 text-sm text-ink-muted">
+            {{ __('Once your account is deleted, all of your resources and data will be permanently removed. Download anything you want to keep before you continue.') }}
         </p>
     </header>
 
-    <x-danger-button
-        x-data=""
-        x-on:click.prevent="$dispatch('open-modal', 'confirm-user-deletion')"
-    >{{ __('Delete Account') }}</x-danger-button>
+    <div class="mt-6" x-data @if ($errors->userDeletion->isNotEmpty()) x-init="$refs.deleteDialog.showModal()" @endif>
 
-    <x-modal name="confirm-user-deletion" :show="$errors->userDeletion->isNotEmpty()" focusable>
-        <form method="post" action="{{ route('profile.destroy') }}" class="p-6">
-            @csrf
-            @method('delete')
+        <button type="button" x-on:click="$refs.deleteDialog.showModal()"
+            class="rounded-lg border border-danger/40 bg-danger-surface px-4 py-2 text-sm font-semibold text-danger transition hover:border-danger focus-visible:outline-accent-400">
+            {{ __('Delete account') }}
+        </button>
 
-            <h2 class="text-lg font-medium text-gray-900 dark:text-gray-100">
-                {{ __('Are you sure you want to delete your account?') }}
-            </h2>
+        <dialog x-ref="deleteDialog" aria-labelledby="delete-dialog-title" aria-describedby="delete-dialog-desc"
+            class="m-auto w-full max-w-md rounded-xl border border-borderline bg-base2 p-0 text-ink shadow-2xl shadow-black/60 backdrop:bg-black/60">
+            <form method="post" action="{{ route('profile.destroy') }}" class="p-6">
+                @csrf
+                @method('delete')
 
-            <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">
-                {{ __('Once your account is deleted, all of its resources and data will be permanently deleted. Please enter your password to confirm you would like to permanently delete your account.') }}
-            </p>
+                <h3 id="delete-dialog-title" class="text-base font-semibold text-ink">
+                    {{ __('Delete your account?') }}
+                </h3>
 
-            <div class="mt-6">
-                <x-input-label for="password" value="{{ __('Password') }}" class="sr-only" />
+                <p id="delete-dialog-desc" class="mt-1 text-sm text-ink-muted">
+                    {{ __('This permanently deletes your account and every resource you own. Enter your password to confirm.') }}
+                </p>
 
-                <x-text-input
-                    id="password"
-                    name="password"
-                    type="password"
-                    class="mt-1 block w-3/4"
-                    placeholder="{{ __('Password') }}"
-                />
+                <div class="mt-6">
+                    <label for="delete_password" class="dl-label">{{ __('Password') }}</label>
+                    <input id="delete_password" name="password" type="password" autofocus
+                        autocomplete="current-password" placeholder="{{ __('Password') }}"
+                        @error('password', 'userDeletion') aria-invalid="true" aria-describedby="delete-password-error" @enderror
+                        class="dl-input mt-1.5">
+                    @error('password', 'userDeletion')
+                        <p id="delete-password-error" class="mt-1.5 text-xs text-danger">{{ $message }}</p>
+                    @enderror
+                </div>
 
-                <x-input-error :messages="$errors->userDeletion->get('password')" class="mt-2" />
-            </div>
-
-            <div class="mt-6 flex justify-end">
-                <x-secondary-button x-on:click="$dispatch('close')">
-                    {{ __('Cancel') }}
-                </x-secondary-button>
-
-                <x-danger-button class="ms-3">
-                    {{ __('Delete Account') }}
-                </x-danger-button>
-            </div>
-        </form>
-    </x-modal>
+                <div class="mt-6 flex justify-end gap-3">
+                    <button type="button" x-on:click="$refs.deleteDialog.close()" class="dl-btn-ghost">
+                        {{ __('Cancel') }}
+                    </button>
+                    <button type="submit"
+                        class="rounded-lg border border-danger bg-danger px-4 py-2 text-sm font-semibold text-base1 transition hover:brightness-110 focus-visible:outline-accent-400">
+                        {{ __('Delete account') }}
+                    </button>
+                </div>
+            </form>
+        </dialog>
+    </div>
 </section>

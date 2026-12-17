@@ -1,57 +1,143 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/forms";
 
+/* Views that Tailwind's automatic detection skips (gitignored or outside src) */
+@source "../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views";
+@source "../../storage/framework/views";
+@source "../views";
+@source "../js";
+
 @theme {
-    --color-base1: #0a1416;
-    --color-base2: #12222a;
-    --color-accent: #8b7cff;
-    --color-borderline: #1e343e;
+    /* Fonts: Figtree is loaded in the layout <head> (see note below) */
+    --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+    /* Base surfaces */
+    --color-base1: #0a1416; /* page */
+    --color-base2: #12222a; /* panels */
+    --color-raised: #203137; /* cards, popovers */
+
+    /* Lines */
+    --color-borderline: #1e343e; /* decorative dividers, panel edges */
+    --color-field: #6b7a80; /* input and control borders (3:1+) */
+
+    /* Text */
     --color-ink: #e6f1f5;
     --color-ink-muted: #8fa6b2;
+
+    /* Accent (violet), brand scale */
+    --color-accent-100: #ececff;
+    --color-accent-300: #bdbbff;
+    --color-accent-400: #a29dff; /* focus ring */
+    --color-accent: #8b7cff; /* primary */
+    --color-accent-hover: #9b8eff;
+    --color-accent-pressed: #705ee0;
+
+    /* Status (colorblind-safe: each also has a shape or label in UI) */
+    --color-success: #41ce90;
+    --color-success-surface: #092e1d;
+    --color-warning: #f7c243;
+    --color-warning-surface: #322402;
+    --color-danger: #f75c61;
+    --color-danger-surface: #411717;
+    --color-info: #6bbaf0;
+    --color-info-surface: #142937;
 }
 
 @layer base {
-    :root {
-        --dl-base1: #0a1416;
-        --dl-base2: #12222a;
-        --dl-accent: #8b7cff;
-        --dl-border: #1e343e;
-        --dl-ink: #e6f1f5;
-        --dl-ink-muted: #8fa6b2;
-    }
-
     html {
         color-scheme: dark;
     }
 
     body {
-        @apply bg-base1 text-ink antialiased selection:bg-accent/30 selection:text-white;
+        @apply bg-base1 text-ink font-sans antialiased;
         background-image: radial-gradient(
             circle at 50% 0%,
-            rgba(139, 124, 255, 0.07),
+            rgb(139 124 255 / 0.07),
             transparent 42%
         );
+    }
+
+    ::selection {
+        background-color: rgb(139 124 255 / 0.3);
+        color: white;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--color-accent-400);
+        outline-offset: 2px;
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+            scroll-behavior: auto !important;
+        }
     }
 }
 
 @layer components {
     .dl-panel {
-        @apply bg-base2 border border-borderline rounded-xl shadow-lg shadow-black/40;
+        @apply rounded-xl border border-borderline bg-base2 shadow-lg shadow-black/40;
     }
 
     .dl-btn-accent {
-        @apply inline-flex items-center justify-center rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#9B8EFF] focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-base1 disabled:opacity-50;
+        @apply inline-flex items-center justify-center rounded-lg bg-accent px-4 py-2
+            text-sm font-semibold text-base1 transition
+            hover:bg-accent-hover active:bg-accent-pressed
+            focus-visible:outline-accent-400
+            disabled:pointer-events-none disabled:opacity-50;
     }
 
     .dl-btn-ghost {
-        @apply inline-flex items-center justify-center rounded-lg border border-borderline bg-base1/70 px-3.5 py-2 text-sm font-medium text-ink-muted transition hover:border-accent/50 hover:text-ink focus:outline-none focus:ring-2 focus:ring-accent/50;
+        @apply inline-flex items-center justify-center rounded-lg border border-field
+            bg-transparent px-3.5 py-2 text-sm font-medium text-ink-muted transition
+            hover:border-accent hover:text-ink
+            disabled:pointer-events-none disabled:opacity-50;
     }
 
     .dl-input {
-        @apply w-full rounded-lg border border-borderline bg-base1 px-3 py-2 text-sm text-ink placeholder-ink-muted/70 transition focus:border-accent focus:ring-1 focus:ring-accent focus:outline-none;
+        @apply w-full rounded-lg border border-field bg-base1 px-3 py-2 text-sm text-ink
+            transition placeholder:text-ink-muted/70
+            focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent
+            disabled:opacity-50;
     }
 
     .dl-label {
-        @apply block text-sm font-medium text-ink-muted mb-1;
+        @apply mb-1 block text-sm font-medium text-ink-muted;
+    }
+
+    /* Metric values, IPs, timestamps: monospaced with stable digit widths */
+    .dl-num {
+        @apply font-mono tabular-nums;
+    }
+
+    .dl-grid-bg {
+        background-image:
+            linear-gradient(
+                to right,
+                rgb(139 124 255 / 0.06) 1px,
+                transparent 1px
+            ),
+            linear-gradient(
+                to bottom,
+                rgb(139 124 255 / 0.06) 1px,
+                transparent 1px
+            );
+        background-size: 48px 48px;
+        -webkit-mask-image: radial-gradient(
+            ellipse at 30% 40%,
+            black,
+            transparent 75%
+        );
+        mask-image: radial-gradient(ellipse at 30% 40%, black, transparent 75%);
     }
 }
