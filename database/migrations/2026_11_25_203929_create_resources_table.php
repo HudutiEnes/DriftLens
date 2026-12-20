@@ -21,7 +21,7 @@ return new class extends Migration
             $table->unsignedInteger('cpu_cores');
             $table->unsignedInteger('memory_mb');
             $table->unsignedInteger('storage_gb');
-            $table->string('type')->default('virtual machine');
+            $table->string('type')->default('vm');
             $table->string('status')->default('running');
             $table->timestamps();
         });

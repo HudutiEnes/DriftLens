@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\Resource;
+use App\Models\User;
 use Illuminate\Database\Seeder;
 
 class ResourceSeeder extends Seeder
@@ -13,17 +14,14 @@ class ResourceSeeder extends Seeder
     public function run(): void
     {
 
-        $resources = [
-            ['name' => 'Web Server', 'os' => 'debian-linux', 'provider' => 'AWS', 'region' => 'eu-central-1', 'cpu_cores' => 2, 'memory_mb' => 4096, 'storage_gb' => 50],
-            ['name' => 'Database Server', 'os' => 'fedora-linux', 'provider' => 'AWS', 'region' => 'eu-west-1', 'cpu_cores' => 4, 'memory_mb' => 8192, 'storage_gb' => 200],
-            ['name' => 'API Server', 'os' => 'ubuntu-linux', 'provider' => 'Azure', 'region' => 'westeurope', 'cpu_cores' => 4, 'memory_mb' => 8192, 'storage_gb' => 100],
-            ['name' => 'Monitoring Server', 'os' => 'mint-linux', 'provider' => 'Hetzner', 'region' => 'fsn1', 'cpu_cores' => 2, 'memory_mb' => 4096, 'storage_gb' => 80],
-            ['name' => 'Worker Node', 'os' => 'Pop-os', 'provider' => 'GCP', 'region' => 'eurpe-west-3', 'cpu_cores' => 8, 'memory_mb' => 16384, 'storage_gb' => 250],
-        ];
+        $user = User::where('email', 'demo@driftlens.test')->first()
+            ?? User::factory()->create([
+                'name' => 'Demo User',
+                'email' => 'demo@driftlens.test',
+            ]);
 
-        foreach ($resources as $resource) {
-            Resource::firstOrCreate($resource);
-        }
-
+        Resource::factory()->count(8)->for($user)->create();
+        Resource::factory()->count(2)->stopped()->for($user)->create();
+        Resource::factory()->terminated()->for($user)->create();
     }
 }

@@ -1,0 +1,23 @@
+- insert:
+      - id: graphify-driftlens
+        name: "@deepseek-ai/dsh-mcp-client"
+        config:
+            serverName: graphify_driftlens
+            transport: stdio
+            command: /home/eneshuduti/.local/bin/graphify-mcp
+            args:
+                [
+                    --graph,
+                    /home/eneshuduti/Projects/DriftLens/graphify-out/graph.json,
+                ]
+            cwd: /home/eneshuduti/Projects/DriftLens
+            failOnStartupError: false
+      - id: laravel-boost
+        name: "@deepseek-ai/dsh-mcp-client"
+        config:
+            serverName: laravel_boost
+            transport: stdio
+            command: php
+            args: [artisan, boost:mcp]
+            cwd: /home/eneshuduti/Projects/DriftLens
+            failOnStartupError: false

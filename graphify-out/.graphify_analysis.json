@@ -1,0 +1,647 @@
+{
+  "communities": {
+    "0": [
+      "app_http_controllers_auth_authenticatedsessioncontroller",
+      "app_http_controllers_auth_authenticatedsessioncontroller_authenticatedsessioncontroller",
+      "app_http_controllers_auth_authenticatedsessioncontroller_authenticatedsessioncontroller_create",
+      "app_http_controllers_auth_authenticatedsessioncontroller_authenticatedsessioncontroller_destroy",
+      "app_http_controllers_auth_confirmablepasswordcontroller",
+      "app_http_controllers_auth_confirmablepasswordcontroller_confirmablepasswordcontroller",
+      "app_http_controllers_auth_confirmablepasswordcontroller_confirmablepasswordcontroller_show",
+      "app_http_controllers_auth_confirmablepasswordcontroller_confirmablepasswordcontroller_store",
+      "app_http_controllers_auth_emailverificationnotificationcontroller",
+      "app_http_controllers_auth_emailverificationnotificationcontroller_emailverificationnotificationcontroller",
+      "app_http_controllers_auth_emailverificationnotificationcontroller_emailverificationnotificationcontroller_store",
+      "app_http_controllers_auth_emailverificationpromptcontroller",
+      "app_http_controllers_auth_emailverificationpromptcontroller_emailverificationpromptcontroller",
+      "app_http_controllers_auth_emailverificationpromptcontroller_emailverificationpromptcontroller_invoke",
+      "app_http_controllers_auth_newpasswordcontroller",
+      "app_http_controllers_auth_newpasswordcontroller_newpasswordcontroller",
+      "app_http_controllers_auth_newpasswordcontroller_newpasswordcontroller_create",
+      "app_http_controllers_auth_newpasswordcontroller_newpasswordcontroller_store",
+      "app_http_controllers_auth_passwordcontroller",
+      "app_http_controllers_auth_passwordcontroller_passwordcontroller",
+      "app_http_controllers_auth_passwordcontroller_passwordcontroller_update",
+      "app_http_controllers_auth_passwordresetlinkcontroller",
+      "app_http_controllers_auth_passwordresetlinkcontroller_passwordresetlinkcontroller",
+      "app_http_controllers_auth_passwordresetlinkcontroller_passwordresetlinkcontroller_create",
+      "app_http_controllers_auth_passwordresetlinkcontroller_passwordresetlinkcontroller_store",
+      "app_http_controllers_auth_registeredusercontroller",
+      "app_http_controllers_auth_registeredusercontroller_registeredusercontroller",
+      "app_http_controllers_auth_registeredusercontroller_registeredusercontroller_create",
+      "app_http_controllers_auth_registeredusercontroller_registeredusercontroller_store",
+      "app_http_controllers_auth_verifyemailcontroller",
+      "app_http_controllers_auth_verifyemailcontroller_verifyemailcontroller",
+      "app_http_controllers_auth_verifyemailcontroller_verifyemailcontroller_invoke",
+      "app_http_controllers_controller",
+      "app_http_controllers_controller_controller",
+      "app_http_controllers_profilecontroller",
+      "app_http_controllers_profilecontroller_profilecontroller",
+      "app_http_controllers_profilecontroller_profilecontroller_destroy",
+      "app_http_controllers_profilecontroller_profilecontroller_edit",
+      "app_http_controllers_profilecontroller_profilecontroller_update",
+      "illuminate_auth_events_passwordreset",
+      "illuminate_auth_events_registered",
+      "illuminate_foundation_auth_emailverificationrequest",
+      "illuminate_http_redirectresponse",
+      "illuminate_http_request",
+      "illuminate_support_facades_auth",
+      "illuminate_support_facades_hash",
+      "illuminate_support_facades_password",
+      "illuminate_support_facades_redirect",
+      "illuminate_validation_rules",
+      "illuminate_validation_validationexception",
+      "illuminate_view_view",
+      "routes_auth",
+      "routes_auth_closure_1",
+      "routes_auth_closure_2"
+    ],
+    "1": [
+      "composer",
+      "composer_allow_plugins_pestphp_pest_plugin",
+      "composer_allow_plugins_php_http_discovery",
+      "composer_autoload",
+      "composer_autoload_dev",
+      "composer_autoload_dev_psr_4",
+      "composer_autoload_psr_4",
+      "composer_config",
+      "composer_config_allow_plugins",
+      "composer_config_optimize_autoloader",
+      "composer_config_preferred_install",
+      "composer_config_sort_packages",
+      "composer_description",
+      "composer_extra",
+      "composer_extra_laravel",
+      "composer_keywords",
+      "composer_laravel_dont_discover",
+      "composer_license",
+      "composer_minimum_stability",
+      "composer_name",
+      "composer_prefer_stable",
+      "composer_psr_4_app",
+      "composer_psr_4_database_factories",
+      "composer_psr_4_database_seeders",
+      "composer_psr_4_tests",
+      "composer_require",
+      "composer_require_laravel_framework",
+      "composer_require_laravel_tinker",
+      "composer_require_php",
+      "composer_schema",
+      "composer_scripts",
+      "composer_scripts_dev",
+      "composer_scripts_post_autoload_dump",
+      "composer_scripts_post_create_project_cmd",
+      "composer_scripts_post_root_package_install",
+      "composer_scripts_post_update_cmd",
+      "composer_scripts_pre_package_uninstall",
+      "composer_scripts_setup",
+      "composer_scripts_test",
+      "composer_type"
+    ],
+    "2": [
+      "app_http_controllers_auth_newpasswordcontroller_closure_1",
+      "app_models_user",
+      "app_models_user_user",
+      "app_models_user_user_casts",
+      "app_models_user_user_resources",
+      "config_auth",
+      "illuminate_auth_events_verified",
+      "illuminate_database_eloquent_attributes_fillable",
+      "illuminate_database_eloquent_attributes_hidden",
+      "illuminate_database_eloquent_factories_hasfactory",
+      "illuminate_database_eloquent_relations_hasmany",
+      "illuminate_foundation_auth_user",
+      "illuminate_notifications_notifiable",
+      "illuminate_support_facades_event",
+      "illuminate_support_facades_url",
+      "tests_feature_auth_authenticationtest",
+      "tests_feature_auth_authenticationtest_closure_1",
+      "tests_feature_auth_authenticationtest_closure_2",
+      "tests_feature_auth_authenticationtest_closure_3",
+      "tests_feature_auth_authenticationtest_closure_4",
+      "tests_feature_auth_emailverificationtest",
+      "tests_feature_auth_emailverificationtest_closure_1",
+      "tests_feature_auth_emailverificationtest_closure_2",
+      "tests_feature_auth_emailverificationtest_closure_3",
+      "tests_feature_auth_passwordconfirmationtest",
+      "tests_feature_auth_passwordconfirmationtest_closure_1",
+      "tests_feature_auth_passwordconfirmationtest_closure_2",
+      "tests_feature_auth_passwordconfirmationtest_closure_3",
+      "tests_feature_auth_passwordupdatetest",
+      "tests_feature_auth_passwordupdatetest_closure_1",
+      "tests_feature_auth_passwordupdatetest_closure_2",
+      "tests_feature_profiletest",
+      "tests_feature_profiletest_closure_1",
+      "tests_feature_profiletest_closure_2",
+      "tests_feature_profiletest_closure_3",
+      "tests_feature_profiletest_closure_4",
+      "tests_feature_profiletest_closure_5"
+    ],
+    "3": [
+      "package",
+      "package_devdependencies",
+      "package_devdependencies_alpinejs",
+      "package_devdependencies_autoprefixer",
+      "package_devdependencies_concurrently",
+      "package_devdependencies_laravel_vite_plugin",
+      "package_devdependencies_postcss",
+      "package_devdependencies_tailwindcss",
+      "package_devdependencies_tailwindcss_forms",
+      "package_devdependencies_tailwindcss_vite",
+      "package_devdependencies_vite",
+      "package_optionaldependencies",
+      "package_optionaldependencies_laravel_multiplex",
+      "package_private",
+      "package_schema",
+      "package_scripts",
+      "package_scripts_build",
+      "package_scripts_dev",
+      "package_type",
+      "ref_alpinejs",
+      "ref_autoprefixer",
+      "ref_concurrently",
+      "ref_laravel_multiplex",
+      "ref_laravel_vite_plugin",
+      "ref_postcss",
+      "ref_tailwindcss",
+      "ref_tailwindcss_forms",
+      "ref_tailwindcss_vite",
+      "ref_vite",
+      "resources_js_app",
+      "vite_config"
+    ],
+    "4": [
+      "database_migrations_0001_01_01_000000_create_users_table",
+      "database_migrations_0001_01_01_000000_create_users_table_closure_1",
+      "database_migrations_0001_01_01_000000_create_users_table_closure_2",
+      "database_migrations_0001_01_01_000000_create_users_table_closure_3",
+      "database_migrations_0001_01_01_000000_create_users_table_down",
+      "database_migrations_0001_01_01_000000_create_users_table_up",
+      "database_migrations_0001_01_01_000001_create_cache_table",
+      "database_migrations_0001_01_01_000001_create_cache_table_closure_1",
+      "database_migrations_0001_01_01_000001_create_cache_table_closure_2",
+      "database_migrations_0001_01_01_000001_create_cache_table_down",
+      "database_migrations_0001_01_01_000001_create_cache_table_up",
+      "database_migrations_0001_01_01_000002_create_jobs_table",
+      "database_migrations_0001_01_01_000002_create_jobs_table_closure_1",
+      "database_migrations_0001_01_01_000002_create_jobs_table_closure_2",
+      "database_migrations_0001_01_01_000002_create_jobs_table_closure_3",
+      "database_migrations_0001_01_01_000002_create_jobs_table_down",
+      "database_migrations_0001_01_01_000002_create_jobs_table_up",
+      "database_migrations_2026_11_25_203929_create_resources_table",
+      "database_migrations_2026_11_25_203929_create_resources_table_closure_1",
+      "database_migrations_2026_11_25_203929_create_resources_table_down",
+      "database_migrations_2026_11_25_203929_create_resources_table_up",
+      "database_migrations_2026_12_17_011837_add_user_id_to_resources_table",
+      "database_migrations_2026_12_17_011837_add_user_id_to_resources_table_closure_1",
+      "database_migrations_2026_12_17_011837_add_user_id_to_resources_table_closure_2",
+      "database_migrations_2026_12_17_011837_add_user_id_to_resources_table_down",
+      "database_migrations_2026_12_17_011837_add_user_id_to_resources_table_up",
+      "illuminate_database_migrations_migration",
+      "illuminate_database_schema_blueprint",
+      "illuminate_support_facades_schema"
+    ],
+    "5": [
+      "app_http_controllers_resourcecontroller",
+      "app_http_controllers_resourcecontroller_closure_1",
+      "app_http_controllers_resourcecontroller_closure_2",
+      "app_http_controllers_resourcecontroller_closure_3",
+      "app_http_controllers_resourcecontroller_closure_4",
+      "app_http_controllers_resourcecontroller_resourcecontroller",
+      "app_http_controllers_resourcecontroller_resourcecontroller_authorizeowner",
+      "app_http_controllers_resourcecontroller_resourcecontroller_create",
+      "app_http_controllers_resourcecontroller_resourcecontroller_destroy",
+      "app_http_controllers_resourcecontroller_resourcecontroller_edit",
+      "app_http_controllers_resourcecontroller_resourcecontroller_index",
+      "app_http_controllers_resourcecontroller_resourcecontroller_show",
+      "app_http_controllers_resourcecontroller_resourcecontroller_store",
+      "app_http_controllers_resourcecontroller_resourcecontroller_update",
+      "app_http_requests_resourcerequest_resourcerequest",
+      "app_http_requests_resourcerequest_resourcerequest_authorize",
+      "app_http_requests_resourcerequest_resourcerequest_rules",
+      "app_models_resource",
+      "app_models_resource_resource",
+      "app_models_resource_resource_user",
+      "illuminate_contracts_view_view",
+      "illuminate_database_eloquent_model",
+      "illuminate_database_eloquent_relations_belongsto"
+    ],
+    "6": [
+      "app_http_controllers_auth_authenticatedsessioncontroller_authenticatedsessioncontroller_store",
+      "app_http_requests_auth_loginrequest",
+      "app_http_requests_auth_loginrequest_loginrequest",
+      "app_http_requests_auth_loginrequest_loginrequest_authenticate",
+      "app_http_requests_auth_loginrequest_loginrequest_authorize",
+      "app_http_requests_auth_loginrequest_loginrequest_ensureisnotratelimited",
+      "app_http_requests_auth_loginrequest_loginrequest_rules",
+      "app_http_requests_auth_loginrequest_loginrequest_throttlekey",
+      "app_http_requests_profileupdaterequest",
+      "app_http_requests_profileupdaterequest_profileupdaterequest",
+      "app_http_requests_profileupdaterequest_profileupdaterequest_rules",
+      "app_http_requests_resourcerequest",
+      "illuminate_auth_events_lockout",
+      "illuminate_contracts_validation_validationrule",
+      "illuminate_foundation_http_formrequest",
+      "illuminate_support_facades_ratelimiter",
+      "illuminate_validation_rule"
+    ],
+    "7": [
+      "config_cache",
+      "config_database",
+      "config_session",
+      "database_factories_userfactory",
+      "database_factories_userfactory_closure_1",
+      "database_factories_userfactory_userfactory",
+      "database_factories_userfactory_userfactory_definition",
+      "database_factories_userfactory_userfactory_unverified",
+      "illuminate_database_eloquent_factories_factory",
+      "illuminate_support_str",
+      "pdo_mysql",
+      "static"
+    ],
+    "8": [
+      "composer_require_dev",
+      "composer_require_dev_fakerphp_faker",
+      "composer_require_dev_laravel_boost",
+      "composer_require_dev_laravel_breeze",
+      "composer_require_dev_laravel_pail",
+      "composer_require_dev_laravel_pao",
+      "composer_require_dev_laravel_pint",
+      "composer_require_dev_mockery_mockery",
+      "composer_require_dev_nunomaduro_collision",
+      "composer_require_dev_pestphp_pest",
+      "composer_require_dev_pestphp_pest_plugin_laravel"
+    ],
+    "9": [
+      "illuminate_auth_notifications_resetpassword",
+      "illuminate_support_facades_notification",
+      "tests_feature_auth_passwordresettest",
+      "tests_feature_auth_passwordresettest_closure_1",
+      "tests_feature_auth_passwordresettest_closure_2",
+      "tests_feature_auth_passwordresettest_closure_3",
+      "tests_feature_auth_passwordresettest_closure_4",
+      "tests_feature_auth_passwordresettest_closure_5",
+      "tests_feature_auth_passwordresettest_closure_6"
+    ],
+    "10": [
+      "app_providers_appserviceprovider",
+      "app_providers_appserviceprovider_appserviceprovider",
+      "app_providers_appserviceprovider_appserviceprovider_boot",
+      "app_providers_appserviceprovider_appserviceprovider_register",
+      "app_providers_appserviceprovider_closure_1",
+      "bootstrap_providers",
+      "illuminate_support_serviceprovider",
+      "illuminate_validation_rules_password"
+    ],
+    "11": [
+      "bootstrap_app",
+      "bootstrap_app_closure_1",
+      "bootstrap_app_closure_2",
+      "bootstrap_app_closure_3",
+      "illuminate_foundation_application",
+      "illuminate_foundation_configuration_exceptions",
+      "illuminate_foundation_configuration_middleware",
+      "public_index"
+    ],
+    "12": [
+      "database_seeders_databaseseeder",
+      "database_seeders_databaseseeder_databaseseeder",
+      "database_seeders_databaseseeder_databaseseeder_run",
+      "database_seeders_resourceseeder",
+      "database_seeders_resourceseeder_resourceseeder",
+      "database_seeders_resourceseeder_resourceseeder_run",
+      "illuminate_database_console_seeds_withoutmodelevents",
+      "illuminate_database_seeder"
+    ],
+    "13": [
+      "app_view_components_applayout",
+      "app_view_components_applayout_applayout",
+      "app_view_components_applayout_applayout_render",
+      "app_view_components_guestlayout",
+      "app_view_components_guestlayout_guestlayout",
+      "app_view_components_guestlayout_guestlayout_render",
+      "illuminate_view_component"
+    ],
+    "14": [
+      "illuminate_foundation_testing_refreshdatabase",
+      "illuminate_foundation_testing_testcase",
+      "tests_pest",
+      "tests_pest_closure_1",
+      "tests_pest_something",
+      "tests_testcase",
+      "tests_testcase_testcase"
+    ],
+    "15": [
+      "opencode",
+      "opencode_laravel_boost_command",
+      "opencode_laravel_boost_enabled",
+      "opencode_laravel_boost_type",
+      "opencode_mcp",
+      "opencode_mcp_laravel_boost",
+      "opencode_schema"
+    ],
+    "16": [
+      "config_logging",
+      "monolog_handler_nullhandler",
+      "monolog_handler_streamhandler",
+      "monolog_handler_syslogudphandler",
+      "monolog_processor_psrlogmessageprocessor"
+    ],
+    "17": [
+      "illuminate_support_facades_route",
+      "routes_web",
+      "routes_web_closure_1",
+      "routes_web_get",
+      "routes_web_get_dashboard"
+    ],
+    "18": [
+      "illuminate_foundation_inspiring",
+      "illuminate_support_facades_artisan",
+      "routes_console",
+      "routes_console_closure_1"
+    ],
+    "19": [
+      "profile_partials_delete_user_form",
+      "profile_partials_update_password_form",
+      "profile_partials_update_profile_information_form",
+      "resources_views_profile_edit_blade"
+    ],
+    "20": [
+      "application",
+      "argvinput",
+      "artisan"
+    ],
+    "21": [
+      "layouts_navigation",
+      "resources_views_layouts_app_blade",
+      "resources_views_layouts_app_blade_php_layouts_partials_head"
+    ],
+    "22": [
+      "mcp",
+      "mcp_command_php",
+      "mcp_mcp_server_laravel_boost"
+    ],
+    "23": [
+      "tests_feature_auth_registrationtest",
+      "tests_feature_auth_registrationtest_closure_1",
+      "tests_feature_auth_registrationtest_closure_2"
+    ],
+    "24": [
+      "resources_partials_row_actions",
+      "resources_views_resources_index_blade"
+    ],
+    "25": [
+      "resources_views_layouts_guest_blade",
+      "resources_views_layouts_guest_blade_php_layouts_partials_head"
+    ],
+    "26": [
+      "resources_views_resources_create_blade",
+      "resources_views_resources_create_blade_php_resources_partials_form"
+    ],
+    "27": [
+      "resources_views_resources_edit_blade",
+      "resources_views_resources_edit_blade_php_resources_partials_form"
+    ],
+    "28": [
+      "tests_feature_exampletest",
+      "tests_feature_exampletest_closure_1"
+    ],
+    "29": [
+      "tests_unit_exampletest",
+      "tests_unit_exampletest_closure_1"
+    ],
+    "30": [
+      "config_app"
+    ],
+    "31": [
+      "config_filesystems"
+    ],
+    "32": [
+      "config_mail"
+    ],
+    "33": [
+      "config_queue"
+    ],
+    "34": [
+      "config_services"
+    ],
+    "35": [
+      "resources_views_auth_confirm_password_blade"
+    ],
+    "36": [
+      "resources_views_auth_forgot_password_blade"
+    ],
+    "37": [
+      "resources_views_auth_login_blade"
+    ],
+    "38": [
+      "resources_views_auth_register_blade"
+    ],
+    "39": [
+      "resources_views_auth_reset_password_blade"
+    ],
+    "40": [
+      "resources_views_auth_verify_email_blade"
+    ],
+    "41": [
+      "resources_views_components_application_logo_blade"
+    ],
+    "42": [
+      "resources_views_components_status_badge_blade"
+    ],
+    "43": [
+      "resources_views_dashboard_index_blade"
+    ],
+    "44": [
+      "resources_views_layouts_navigation_blade"
+    ],
+    "45": [
+      "resources_views_layouts_partials_head_blade"
+    ],
+    "46": [
+      "resources_views_profile_partials_delete_user_form_blade"
+    ],
+    "47": [
+      "resources_views_profile_partials_update_password_form_blade"
+    ],
+    "48": [
+      "resources_views_profile_partials_update_profile_information_form_blade"
+    ],
+    "49": [
+      "resources_views_resources_partials_form_blade"
+    ],
+    "50": [
+      "resources_views_resources_partials_row_actions_blade"
+    ],
+    "51": [
+      "resources_views_resources_show_blade"
+    ]
+  },
+  "cohesion": {
+    "0": 0.09294199860237597,
+    "1": 0.05,
+    "2": 0.06006006006006006,
+    "3": 0.09032258064516129,
+    "4": 0.11576354679802955,
+    "5": 0.15810276679841898,
+    "6": 0.17647058823529413,
+    "7": 0.19696969696969696,
+    "8": 0.18181818181818182,
+    "9": 0.2222222222222222,
+    "10": 0.2857142857142857,
+    "11": 0.32142857142857145,
+    "12": 0.35714285714285715,
+    "13": 0.38095238095238093,
+    "14": 0.3333333333333333,
+    "15": 0.2857142857142857,
+    "16": 0.4,
+    "17": 0.4,
+    "18": 0.5,
+    "19": 0.5,
+    "20": 0.6666666666666666,
+    "21": 0.6666666666666666,
+    "22": 0.6666666666666666,
+    "23": 0.6666666666666666,
+    "24": 1.0,
+    "25": 1.0,
+    "26": 1.0,
+    "27": 1.0,
+    "28": 1.0,
+    "29": 1.0,
+    "30": 1.0,
+    "31": 1.0,
+    "32": 1.0,
+    "33": 1.0,
+    "34": 1.0,
+    "35": 1.0,
+    "36": 1.0,
+    "37": 1.0,
+    "38": 1.0,
+    "39": 1.0,
+    "40": 1.0,
+    "41": 1.0,
+    "42": 1.0,
+    "43": 1.0,
+    "44": 1.0,
+    "45": 1.0,
+    "46": 1.0,
+    "47": 1.0,
+    "48": 1.0,
+    "49": 1.0,
+    "50": 1.0,
+    "51": 1.0
+  },
+  "gods": [
+    {
+      "id": "app_http_controllers_controller_controller",
+      "label": "Controller",
+      "degree": 21
+    },
+    {
+      "id": "app_models_user_user",
+      "label": "User",
+      "degree": 18
+    },
+    {
+      "id": "app_http_controllers_resourcecontroller_resourcecontroller",
+      "label": "ResourceController",
+      "degree": 11
+    },
+    {
+      "id": "composer_require_dev",
+      "label": "require-dev",
+      "degree": 11
+    },
+    {
+      "id": "app_models_resource_resource",
+      "label": "Resource",
+      "degree": 10
+    },
+    {
+      "id": "app_http_requests_auth_loginrequest_loginrequest",
+      "label": "LoginRequest",
+      "degree": 9
+    },
+    {
+      "id": "composer_scripts",
+      "label": "scripts",
+      "degree": 9
+    },
+    {
+      "id": "app_http_requests_resourcerequest_resourcerequest",
+      "label": "ResourceRequest",
+      "degree": 7
+    },
+    {
+      "id": "app_http_controllers_auth_authenticatedsessioncontroller_authenticatedsessioncontroller",
+      "label": "AuthenticatedSessionController",
+      "degree": 6
+    },
+    {
+      "id": "app_http_controllers_profilecontroller_profilecontroller",
+      "label": "ProfileController",
+      "degree": 6
+    }
+  ],
+  "surprises": [
+    {
+      "source": "{closure#1}()",
+      "target": "User",
+      "source_files": [
+        "app/Http/Controllers/Auth/NewPasswordController.php",
+        "app/Models/User.php"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "references",
+      "why": "peripheral node `{closure#1}()` unexpectedly reaches hub `User`"
+    },
+    {
+      "source": "ResourceController",
+      "target": "Controller",
+      "source_files": [
+        "app/Http/Controllers/ResourceController.php",
+        "app/Http/Controllers/Controller.php"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "inherits",
+      "why": "bridges separate communities"
+    },
+    {
+      "source": "AuthenticatedSessionController",
+      "target": "Controller",
+      "source_files": [
+        "app/Http/Controllers/Auth/AuthenticatedSessionController.php",
+        "app/Http/Controllers/Controller.php"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "inherits",
+      "why": "cross-file semantic connection"
+    },
+    {
+      "source": "ConfirmablePasswordController",
+      "target": "Controller",
+      "source_files": [
+        "app/Http/Controllers/Auth/ConfirmablePasswordController.php",
+        "app/Http/Controllers/Controller.php"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "inherits",
+      "why": "cross-file semantic connection"
+    },
+    {
+      "source": "EmailVerificationNotificationController",
+      "target": "Controller",
+      "source_files": [
+        "app/Http/Controllers/Auth/EmailVerificationNotificationController.php",
+        "app/Http/Controllers/Controller.php"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "inherits",
+      "why": "cross-file semantic connection"
+    }
+  ],
+  "tokens": {
+    "input": 0,
+    "output": 0
+  }
+}

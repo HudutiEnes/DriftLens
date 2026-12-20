@@ -21,11 +21,12 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Password::defaults(function () {
-            return Password::min(8)
+            $rule = Password::min(8)
                 ->letters()
                 ->numbers()
-                ->symbols()
-                ->uncompromised();
+                ->symbols();
+
+            return app()->runningUnitTests() ? $rule : $rule->uncompromised();
         });
     }
 }

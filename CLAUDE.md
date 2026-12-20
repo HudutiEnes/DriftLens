@@ -1,149 +1,66 @@
-<laravel-boost-guidelines>
-=== foundation rules ===
+# DriftLens Project Instructions
 
-# Laravel Boost Guidelines
+`AGENTS.md` and `CLAUDE.md` are intentional mirrors; apply every change to both (`cp AGENTS.md CLAUDE.md`).
 
-## Foundational Context
+These instructions supplement `~/.dsh/AGENTS.md`, which owns role boundaries, the learning sequence, verification/reporting, skill selection, context limits and the Obsidian memory protocol. Do not duplicate or override it here. If generic Laravel advice conflicts with these files, these files win.
 
-This application is a Laravel application running on PHP 8.5. Always use the APIs that match the installed major version of each package — do not assume a version.
+## 1. Project
 
-Before relying on a package's API, confirm its installed version:
-- PHP packages: run `composer show --direct` to list direct dependencies with versions, or `composer show <vendor/package>` for a single package.
-- JS packages: check `package.json` for the installed versions.
+DriftLens is a Linux server visibility and configuration-drift platform: a Laravel web app plus a planned Python collection agent. The repository and Git history are the source of truth; the README describes the target. Detailed status, roadmap and technical debt live in the Obsidian project notes. Treat planned items as absent until code exists.
 
-## Skills Activation
+- Implemented: Breeze auth and profile, authenticated dashboard, per-user `Resource` CRUD (search, filters, pagination), Blade/Tailwind/Alpine UI.
+- Planned: Python agent, report-ingestion API, server/report models, drift engine, alerts, PostgreSQL, Docker, admin/roles.
+- Dev database is SQLite.
 
-This project has domain-specific skills available in `**/skills/**`. You MUST activate the relevant skill whenever you work in that domain—don't wait until you're stuck.
+## 2. Code map
 
-## Conventions
+- Domain object: `Resource`, a user-owned cloud resource. It is not the planned Linux server/report model.
+- Flow: `routes/web.php` → `ResourceController` → `ResourceRequest` → `Resource` → `resources/views/resources/*`.
+- `app/` holds controllers, form requests, models, view components and providers only. Routes: `web.php`, `auth.php`, `console.php`; no `api.php`.
 
-- You must follow all existing code conventions used in this application. When creating or editing a file, check sibling files for the correct structure, approach, and naming.
-- Use descriptive names for variables and methods. For example, `isRegisteredForDiscounts`, not `discount()`.
-- Check for existing components to reuse before writing a new one.
+## 3. Backend conventions
 
-## Verification Scripts
+- Keep explicit named routes and the controller → form request → model → Blade flow unless a task changes the architecture.
+- Validate through form requests (array rules, `Rule::in`). Controllers return typed `View` / `RedirectResponse` and redirect with a `success` flash message.
+- Scope Resource queries through `$request->user()->resources()`, filter with `when`, paginate 15, keep `withQueryString()`.
+- `Resource::$fillable` is the mass-assignment boundary. Ownership is checked in `ResourceController`; `ResourceRequest::authorize()` returns `true` on purpose (the model is not loaded there).
+- Leave Breeze auth/profile behavior alone unless the task concerns it.
+- PHP style: curly braces always, explicit parameter and return types, constructor property promotion, TitleCase enum keys, PHPDoc over inline comments, `route()` with named routes.
 
-- Do not create verification scripts or tinker when tests cover that functionality and prove they work. Unit and feature tests are more important.
+## 4. Security invariants
 
-## Application Structure & Architecture
+- Restrict every Resource read and change to its owner. Non-owner on a route-bound Resource returns 404, not 403.
+- Baseline middleware: Resource routes use `auth`; the dashboard uses `auth` and `verified`.
+- Validate through form requests, keep `$fillable` whitelisted, use CSRF-protected web forms. Never commit or expose `.env`, app keys, credentials or agent tokens.
+- Future agent API work must authenticate reports, apply least privilege, protect credentials and avoid surprise server-side automation.
 
-- Stick to existing directory structure; don't create new base folders without approval.
-- Do not change the application's dependencies without approval.
+## 5. Frontend conventions
 
-## Frontend Bundling
+- Blade, Tailwind CSS v4, Alpine.js. Tokens live in `resources/css/app.css`; reuse the semantic tokens (`base1`, `base2`, `raised`, `borderline`, `field`, `ink`, `ink-muted`, accent/status scales) and `.dl-*` classes.
+- Dark-only UI (`color-scheme: dark`), Figtree and JetBrains Mono. Reuse existing layouts, components and partials; add no parallel design system or CSS/JS framework.
+- Navigation is route-driven: entries hide when their named route is missing. `$isAdmin` is a placeholder, not a role system.
+- Preserve accessibility: skip link, visible focus rings, `aria-current`/`aria-expanded`, form labels, status text paired with color, reduced-motion support.
+- If a frontend change does not appear or Vite reports a missing manifest entry, run `npm run build` or ask me to run `composer run dev`.
 
-- If a frontend change doesn't show in the UI or you get a "Unable to locate file in Vite manifest" error, run `npm run build` or ask the user to run `npm run dev` or `composer run dev`.
+## 6. Testing
 
-## Documentation Files
+- Pest feature tests with `RefreshDatabase` on in-memory SQLite (`phpunit.xml`, `tests/Pest.php`).
+- Any Resource change needs feature coverage of the changed behavior: CRUD, validation, cross-user isolation (another user's Resource returns 404).
+- Preserve existing auth/profile tests. Never delete tests without approval.
+- Backend tests are mine to write; you review and run them. Run the narrowest set: `php artisan test --compact <path>` or `--filter=<name>`.
+- Run `vendor/bin/pint --dirty --format agent` after any PHP change.
 
-- You must only create documentation files if explicitly requested by the user.
+## 7. Laravel Boost tooling
 
-=== boost rules ===
+- Before relying on Laravel ecosystem APIs or version-specific syntax, use the Boost `search-docs` tool (scope with `packages`, a few broad topic queries). Skip it for copy-only edits. Confirm installed versions with `composer show` or `package.json`; PHP is 8.5.
+- Inspect data with `database-schema` and read-only `database-query`. No tinker, no throwaway verification scripts, no model creation.
+- Boost skills (for example `pest-testing`, `tailwindcss-development`) live in `**/skills/**`. Load only the one that fits the task, per the global skill rules.
+- Do not create or edit `.ai/rules`. Do not create docs files, add dependencies or add top-level folders without approval.
+- Scaffold with `php artisan make:*` and `--no-interaction`; for backend files, give me the command and I run it. Read-only inspection (`route:list`, `config:show`) is fine.
 
-# Laravel Boost
+## 8. Working modes
 
-## Tools
+Role behavior and the learning sequence come from `~/.dsh/AGENTS.md` (§8, §9) and the `mentor` skill. For DriftLens:
 
-- Laravel Boost is an MCP server with tools designed specifically for this application. Prefer Boost tools over manual alternatives like shell commands or file reads.
-- Use `database-query` to run read-only queries against the database instead of writing raw SQL in tinker.
-- Use `database-schema` to inspect table structure before writing migrations or models.
-- Use `get-absolute-url` to resolve the correct scheme, domain, and port for project URLs. Always use this before sharing a URL with the user.
-- Use `browser-logs` to read browser logs, errors, and exceptions. Only recent logs are useful, ignore old entries.
-
-## Searching Documentation (IMPORTANT)
-
-- Use `search-docs` before changes that depend on Laravel ecosystem APIs, behavior, configuration, or version-specific syntax. Skip it for copy-only edits and other changes where package documentation is irrelevant. Reuse sufficient results already in context instead of searching again.
-- Pass a `packages` array to scope results when you know which packages are relevant.
-- Use multiple broad, topic-based queries: `['rate limiting', 'routing rate limiting', 'routing']`. Expect the most relevant results first.
-- Do not add package names to queries because package info is already shared. Use `test resource table`, not `filament 4 test resource table`.
-
-### Search Syntax
-
-1. Use words for auto-stemmed AND logic: `rate limit` matches both "rate" AND "limit".
-2. Use `"quoted phrases"` for exact position matching: `"infinite scroll"` requires adjacent words in order.
-3. Combine words and phrases for mixed queries: `middleware "rate limit"`.
-4. Use multiple queries for OR logic: `queries=["authentication", "middleware"]`.
-
-## Project Rules
-
-- This project contains committed, area-grouped rules in `.ai/rules` when that directory exists, including path-scoped framework guidelines under `.ai/rules/boost`. Before you enter plan mode or create/edit any file, you MUST first: open @.ai/rules/index.md (it maps file globs to rule files), read every rule file whose globs cover the path(s) in scope, and run `grep -rin 'keyword' .ai/rules` to catch what a path match alone misses. Do not write code until you have read and are following every matching rule. If `.ai/rules` does not exist, continue without it.
-
-## Artisan
-
-- Run Artisan commands directly via the command line (e.g., `php artisan route:list`). Use `php artisan list` to discover available commands and `php artisan [command] --help` to check parameters.
-- Inspect routes with `php artisan route:list`. Filter with: `--method=GET`, `--name=users`, `--path=api`, `--except-vendor`, `--only-vendor`.
-- Read configuration values using dot notation: `php artisan config:show app.name`, `php artisan config:show database.default`. Or read config files directly from the `config/` directory.
-
-## Tinker
-
-- Execute PHP in app context for debugging and testing code. Do not create models without user approval, prefer tests with factories instead. Prefer existing Artisan commands over custom tinker code.
-- Always use single quotes to prevent shell expansion: `php artisan tinker --execute 'Your::code();'`
-  - Double quotes for PHP strings inside: `php artisan tinker --execute 'User::where("active", true)->count();'`
-
-=== php rules ===
-
-# PHP
-
-- Always use curly braces for control structures, even for single-line bodies.
-- Use PHP 8 constructor property promotion: `public function __construct(public GitHub $github) { }`. Do not leave empty zero-parameter `__construct()` methods unless the constructor is private.
-- Use explicit return type declarations and type hints for all method parameters: `function isAccessible(User $user, ?string $path = null): bool`
-- Use TitleCase for Enum keys: `FavoritePerson`, `BestLake`, `Monthly`.
-- Prefer PHPDoc blocks over inline comments. Only add inline comments for exceptionally complex logic.
-- Use array shape type definitions in PHPDoc blocks.
-
-=== deployments rules ===
-
-# Deployment
-
-- Laravel can be deployed using [Laravel Cloud](https://cloud.laravel.com/), which is the fastest way to deploy and scale production Laravel applications.
-- Activate the `deploying-to-cloud` skill whenever deploying to Laravel Cloud, configuring Cloud environments or resources, using the Cloud CLI, or troubleshooting Cloud deployments.
-
-=== laravel/core rules ===
-
-# Do Things the Laravel Way
-
-- Use `php artisan make:` commands to create new files (i.e. migrations, controllers, models, etc.). You can list available Artisan commands using `php artisan list` and check their parameters with `php artisan [command] --help`.
-- If you're creating a generic PHP class, use `php artisan make:class`.
-- Pass `--no-interaction` to all Artisan commands to ensure they work without user input. You should also pass the correct `--options` to ensure correct behavior.
-
-### Model Creation
-
-- When creating new models, create useful factories and seeders for them too. Ask the user if they need any other things, using `php artisan make:model --help` to check the available options.
-
-## APIs & Eloquent Resources
-
-- For APIs, default to using Eloquent API Resources and API versioning unless existing API routes do not, then you should follow existing application convention.
-
-## URL Generation
-
-- When generating links to other pages, prefer named routes and the `route()` function.
-
-## Testing
-
-- When creating models for tests, use the factories for the models. Check if the factory has custom states that can be used before manually setting up the model.
-- Faker: Use methods such as `$this->faker->word()` or `fake()->randomDigit()`. Follow existing conventions whether to use `$this->faker` or `fake()`.
-- When creating tests, make use of `php artisan make:test [options] {name}` to create a feature test, and pass `--unit` to create a unit test. Most tests should be feature tests.
-
-=== pint/core rules ===
-
-# Laravel Pint Code Formatter
-
-- If you have modified any PHP files, you must run `vendor/bin/pint --dirty --format agent` before finalizing changes to ensure your code matches the project's expected style.
-- Do not run `vendor/bin/pint --test --format agent`, simply run `vendor/bin/pint --format agent` to fix any formatting issues.
-
-=== pest/core rules ===
-
-# Pest
-
-- This project uses Pest. Create tests with `php artisan make:test --pest {name}`.
-- Do not include the test suite directory in `{name}`. Use `SomeFeatureTest`, not `Feature/SomeFeatureTest`.
-- Read the `testing-best-practices` skill for guidance on coverage, naming, structure, dependency isolation, and review.
-- Do not delete tests or test files without approval. They are part of the application.
-
-## Running Tests
-
-- Run the narrowest set of tests that covers the change. Pass a file path or `--filter=testName` to `php artisan test --compact`.
-- Rerun a test after each change to it.
-- Run `vendor/bin/pest` to call the test runner directly. It accepts the same file path and `--filter=testName` arguments.
-
-</laravel-boost-guidelines>
+- **Frontend** (`resources/views`, `resources/css`, `resources/js`): implement autonomously within the agreed scope, following §5.
+- **Backend** (`app/`, `routes/`, `database/`, `tests/`, future Python): mentoring first. Explain the approach and why, review my code, give progressive hints. Do not implement unless I explicitly say "implement". If I say "just give me the answer", give the solution.
