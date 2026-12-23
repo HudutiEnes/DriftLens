@@ -24,6 +24,7 @@ return new class extends Migration
             $table->string('type')->default('vm');
             $table->string('status')->default('running');
             $table->timestamps();
+            $table->foreignId('user_id')->constrained()->cascadeOnDelete();
         });
     }
 
